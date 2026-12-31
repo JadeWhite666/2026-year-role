@@ -86,14 +86,14 @@ button{font:inherit;color:inherit}
   border-radius:9px;background:#F1E7D2;border:1px solid #E4D6BB;color:#6B5C46;
   white-space:nowrap;
 }
-.role-pool .chip:nth-child(1){transform:rotate(-3deg) translate(2px,7px)}
-.role-pool .chip:nth-child(2){transform:rotate(2.4deg) translate(-4px,-1px);background:#EAF0E4;border-color:#D8E2CF;color:#5D7157}
-.role-pool .chip:nth-child(3){transform:rotate(-1.6deg) translate(0,11px)}
-.role-pool .chip:nth-child(4){transform:rotate(3deg) translate(-2px,3px);background:#F7E4DF;border-color:#EBD3CB;color:#8A5B4C}
-.role-pool .chip:nth-child(5){transform:rotate(-2.2deg) translate(3px,-3px)}
-.role-pool .chip:nth-child(6){transform:rotate(1.8deg) translate(-3px,9px);background:#EAF0E4;border-color:#D8E2CF;color:#5D7157}
-.role-pool .chip:nth-child(7){transform:rotate(-2.8deg) translate(1px,1px);background:#F7E4DF;border-color:#EBD3CB;color:#8A5B4C}
-.role-pool .chip:nth-child(8){transform:rotate(2.2deg) translate(-2px,10px)}
+.role-pool .chip:nth-child(1){transform:rotate(-3deg) translate(2px,7px);background:#F4E8D2;border-color:#E6D7B9;color:#6E5F45}
+.role-pool .chip:nth-child(2){transform:rotate(2.4deg) translate(-4px,-1px);background:#EAF0E4;border-color:#D6E0CD;color:#5C7157}
+.role-pool .chip:nth-child(3){transform:rotate(-1.6deg) translate(0,11px);background:#F6E7DC;border-color:#EAD6C6;color:#8A6248}
+.role-pool .chip:nth-child(4){transform:rotate(3deg) translate(-2px,3px);background:#F7E3DF;border-color:#EAD2CD;color:#8E5A50}
+.role-pool .chip:nth-child(5){transform:rotate(-2.2deg) translate(3px,-3px);background:#E8EEF0;border-color:#D5E1E5;color:#57707A}
+.role-pool .chip:nth-child(6){transform:rotate(1.8deg) translate(-3px,9px);background:#EEEBDC;border-color:#DED9C4;color:#6E6748}
+.role-pool .chip:nth-child(7){transform:rotate(-2.8deg) translate(1px,1px);background:#F5E9D9;border-color:#E8D8C1;color:#7C6444}
+.role-pool .chip:nth-child(8){transform:rotate(2.2deg) translate(-2px,10px);background:#EBE6F1;border-color:#DCD4E6;color:#655A78}
 /* 手账贴纸装饰 */
 .tape{
   position:absolute;width:62px;height:20px;background:rgba(232,200,122,.55);
@@ -102,7 +102,33 @@ button{font:inherit;color:inherit}
 }
 .tape-l{top:2px;left:-10px;transform:rotate(-9deg)}
 .tape-r{top:-4px;right:-8px;transform:rotate(8deg);background:rgba(110,138,114,.32)}
-.doodle-star{position:absolute;right:2px;bottom:88px;width:34px;height:34px;color:#C9A96A;opacity:.85;pointer-events:none}
+
+/* 悬浮光球装饰 */
+.orbs{position:absolute;inset:0;pointer-events:none;z-index:0}
+.orb{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%, #FCF3E3 0%, #F3E2C9 38%, #E7C9AE 70%, rgba(203,158,130,.42) 100%);
+  filter:blur(.7px);opacity:.9;
+  animation:orbFloat var(--dur,7.5s) ease-in-out infinite;
+  animation-delay:var(--dl,0s);
+}
+.orb::before{
+  content:"";position:absolute;inset:0;border-radius:50%;opacity:.16;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  background-size:120px 120px;
+}
+.orb::after{
+  content:"";position:absolute;left:12%;right:12%;bottom:-18%;height:36%;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 50%, rgba(146,112,84,.28), rgba(146,112,84,0) 72%);
+  filter:blur(3px);
+}
+@keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.orb-a{right:-16px;top:24px;width:78px;height:78px;--dur:8.6s}
+.orb-b{left:-32px;top:172px;width:54px;height:54px;--dur:7.2s;--dl:-1.7s;opacity:.82}
+.orb-c{right:2px;bottom:104px;width:44px;height:44px;--dur:9.4s;--dl:-3.4s;opacity:.74}
+.orb-d{left:6px;bottom:12px;width:30px;height:30px;--dur:6.6s;--dl:-2.2s;opacity:.68}
+.home > .eyebrow,.home > .hero-title,.home > .hero-meta,.home > .btn-primary,.home > .strip-wrap{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){.orb{animation:none}}
 
 /* ===== 答题页 ===== */
 .quiz-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
@@ -127,7 +153,7 @@ button{font:inherit;color:inherit}
 .q-title{font-family:var(--font-head);font-weight:700;font-size:21px;line-height:1.55;margin:12px 0 18px}
 .opts{display:flex;flex-direction:column;gap:10px}
 .opt{
-  display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;
+  position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;
   background:#FFFCF3;border:1.5px solid var(--line);border-radius:15px;
   padding:14px 15px;min-height:58px;font-size:15.5px;line-height:1.62;color:var(--ink);
   box-shadow:0 1px 0 rgba(67,58,47,.05);
@@ -141,11 +167,38 @@ button{font:inherit;color:inherit}
   transition:.16s;position:relative;
 }
 .opt .txt{flex:1;min-width:0}
-.opt.is-picked{border-color:var(--clay);background:#FBEDE2;box-shadow:0 0 0 3px rgba(180,105,76,.12)}
-.opt.is-picked .mark{background:var(--clay);border-color:var(--clay);color:transparent}
+.opt.is-picked{border-color:var(--sage);background:#EEF4EC;box-shadow:0 0 0 3px rgba(110,138,114,.14),0 4px 14px -6px rgba(110,138,114,.38);animation:optPop .38s cubic-bezier(.3,1.4,.5,1)}
+@keyframes optPop{0%{transform:scale(.988)}58%{transform:scale(1.012)}100%{transform:scale(1)}}
+.opt.is-picked .mark{background:var(--sage);border-color:var(--sage);color:transparent;animation:markPop .34s cubic-bezier(.3,1.5,.5,1)}
 .opt.is-picked .mark::after{
   content:"";position:absolute;width:9px;height:5px;border-left:2px solid #fff;
   border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px);
+}
+@keyframes markPop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.opt.is-picked::before{
+  content:"";position:absolute;inset:-7px;border-radius:22px;pointer-events:none;
+  border:1.5px solid rgba(110,138,114,.34);animation:ringOut .66s ease-out forwards;
+}
+@keyframes ringOut{from{opacity:.9;transform:scale(.95)}to{opacity:0;transform:scale(1.06)}}
+.opt.is-picked::after{
+  content:"";position:absolute;inset:0;border-radius:15px;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%, rgba(232,200,122,.42), rgba(232,200,122,0) 66%);
+  animation:flashOut .52s ease-out forwards;
+}
+@keyframes flashOut{from{opacity:.95}to{opacity:0}}
+.opt .burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:4}
+.opt .burst i{
+  position:absolute;left:0;top:0;width:var(--s,6px);height:var(--s,6px);margin:calc(var(--s,6px) * -.5);
+  border-radius:50%;background:var(--c,#E8C87A);opacity:0;
+  box-shadow:0 0 8px rgba(224,186,120,.5);
+  transform:rotate(var(--a)) translateX(8px) scale(.25);
+  animation:spark .7s cubic-bezier(.2,.74,.3,1) forwards;animation-delay:var(--dl,0ms);
+}
+@keyframes spark{
+  0%{opacity:0;transform:rotate(var(--a)) translateX(8px) scale(.25)}
+  14%{opacity:1;transform:rotate(var(--a)) translateX(calc(var(--d) * .42)) scale(1)}
+  62%{opacity:.9;transform:rotate(var(--a)) translateX(calc(var(--d) * .86)) scale(.8)}
+  100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) scale(.2)}
 }
 .q-hint{font-size:12px;color:var(--ink-3);margin:16px 0 0;text-align:center}
 .btn-result{display:block;width:100%;margin-top:18px}
@@ -257,6 +310,13 @@ button{font:inherit;color:inherit}
       <div class="tape tape-l" aria-hidden="true"></div>
       <div class="tape tape-r" aria-hidden="true"></div>
 
+      <div class="orbs" aria-hidden="true">
+        <span class="orb orb-a"></span>
+        <span class="orb orb-b"></span>
+        <span class="orb orb-c"></span>
+        <span class="orb orb-d"></span>
+      </div>
+
       <p class="eyebrow">2026 年度复盘</p>
       <h1 class="hero-title">测出你的<br><span class="mark">2026 年度角色</span></h1>
 
@@ -271,9 +331,6 @@ button{font:inherit;color:inherit}
         <div class="role-pool" id="role-pool" aria-hidden="true"></div>
       </div>
 
-      <svg class="doodle-star" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 2.5l2.4 6.2 6.6.3-5.2 4.1 1.8 6.5-5.6-3.7-5.6 3.7 1.8-6.5L3 9l6.6-.3L12 2.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-      </svg>
     </div>
   </section>
 
@@ -626,6 +683,24 @@ const ROLES = [
     $('.progress').setAttribute('aria-valuenow', String(done));
   }
 
+  function burst(box){
+    const wrap = document.createElement('span');
+    wrap.className = 'burst';
+    const colors = ['#E8C87A', '#C08A5F', '#B4694C', '#6E8A72', '#D9A97F', '#F0D8A8'];
+    const n = 26;
+    for (let i = 0; i < n; i++){
+      const dot = document.createElement('i');
+      dot.style.setProperty('--a', (i * (360 / n) + (Math.random() * 9 - 4.5)).toFixed(1) + 'deg');
+      dot.style.setProperty('--d', (42 + Math.random() * 70).toFixed(0) + 'px');
+      dot.style.setProperty('--s', (4 + Math.random() * 3.4).toFixed(1) + 'px');
+      dot.style.setProperty('--c', colors[i % colors.length]);
+      dot.style.setProperty('--dl', Math.round(Math.random() * 90) + 'ms');
+      wrap.appendChild(dot);
+    }
+    box.appendChild(wrap);
+    setTimeout(() => wrap.remove(), 880);
+  }
+
   function renderQuestion(){
     const q = QUESTIONS[cur];
     const perm = PERM[cur % 4];
@@ -655,7 +730,11 @@ const ROLES = [
     if (answers[cur] === idx) return;
     answers[cur] = idx;
     saveProgress();
-    $$('#opts .opt').forEach(b => b.classList.toggle('is-picked', Number(b.dataset.idx) === idx));
+    $$('#opts .opt').forEach(b => {
+      const on = Number(b.dataset.idx) === idx;
+      b.classList.toggle('is-picked', on);
+      if (on) burst(b);
+    });
     updateProgress();
     setTimeout(() => {
       if (cur < 39){
@@ -664,7 +743,7 @@ const ROLES = [
       } else {
         $('#btn-finish').hidden = false;
       }
-    }, 260);
+    }, 720);
   }
 
   $('#btn-start').addEventListener('click', () => {
